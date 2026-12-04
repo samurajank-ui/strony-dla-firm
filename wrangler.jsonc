@@ -1,0 +1,24 @@
+// Konfiguracja Cloudflare Workers. Identyfikatory baz uzupełnia skrypt scripts/pierwsze-uruchomienie.md
+// (albo Claude) po utworzeniu zasobów na Twoim koncie. Sekrety NIE trafiają tutaj – tylko `wrangler secret put`.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "strony-dla-firm",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public" },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "strony-dla-firm", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "kv_namespaces": [
+    { "binding": "IMG", "id": "00000000000000000000000000000000" }
+  ],
+  "ai": { "binding": "AI" },
+  "triggers": { "crons": ["*/10 * * * *", "15 6 * * *"] },
+  "vars": {
+    "MARKA": "Strony dla firm"
+    // "DOMENA": "twojadomena.pl",          ← po kupnie domeny
+    // "PANEL_URL": "https://panel.twojadomena.pl"
+  },
+  "observability": { "enabled": true }
+}

@@ -130,10 +130,10 @@ test('prośba o zgodę: bez oferty, z klauzulą, spersonalizowana', () => {
 });
 
 test('po zgodzie: link do demo i cena; scenariusz osobiście', () => {
-  const w = poZgodzie(FIRMA, UST, { demoUrl: 'https://salon-anna.demo.x.pl' });
+  const w = poZgodzie(FIRMA, UST, { demoUrl: 'https://demo-salon-anna.x.pl' });
   assert.match(w.tresc, /399,00/);
   assert.match(w.tresc, /49,00/);
-  assert.match(w.tresc, /salon-anna\.demo/);
+  assert.match(w.tresc, /demo-salon-anna/);
   assert.match(poZgodzie(FIRMA, UST, { demoUrl: 'u', gratis: true }).tresc, /za darmo/);
   assert.match(scenariuszOsobiscie(FIRMA, UST).tresc, /Facebooka/);
 });

@@ -8,8 +8,11 @@ import { DZIEN_MS } from '../lib/czas.js';
 export const DEMO_DNI = 30;
 export const BUDZET_BAJTOW = 100 * 1024;
 
+const ZAREZERWOWANE = /^(demo-|panel$|www$|api$|mail$)/;
+
 export async function wolnySlug(env, baza) {
-  const s0 = slugify(baza);
+  let s0 = slugify(baza);
+  if (ZAREZERWOWANE.test(s0)) s0 = `firma-${s0}`;
   for (let i = 0; i < 50; i++) {
     const s = i === 0 ? s0 : `${s0}-${i + 1}`;
     if (!(await first(env.DB, 'SELECT 1 FROM strony WHERE slug = ?', s)) && !(await first(env.DB, 'SELECT 1 FROM firmy WHERE slug = ?', s))) return s;

@@ -17,7 +17,7 @@ Cel: do 23.12 system działa sam, a obsługa odbywa się z telefonu bez programo
 ┌──────────────── Cloudflare (darmowy plan) ─────────────────────┐
 │ 1 Worker = cały system:                                          │
 │   • strony klientów   firma.pl / firma.<nasza-domena>.pl         │
-│   • strony demo       nazwa.demo.<nasza-domena>.pl (noindex)     │
+│   • strony demo       demo-nazwa.<nasza-domena>.pl (noindex)     │
 │   • panel PWA         panel.<nasza-domena>.pl (Cloudflare Access)│
 │   • formularze        wdrożenie, zmiany                          │
 │ D1 (baza SQL)    firmy, statusy, klienci, płatności, treści stron │
@@ -49,7 +49,7 @@ Wszystkie boty działają w Cloudflare jako zadania cykliczne (Cron) albo po kli
 | **Asystent kontaktu** | na żądanie + codziennie | Pisze wiadomość z prośbą o zgodę (e-mail / Messenger / osobiście), przypomina o follow-upie po 4 dniach, po 30 dniach bez odpowiedzi usuwa dane. | kopiujesz i wysyłasz jednym kliknięciem |
 | **Redaktor** | po formularzu klienta | Zamienia odpowiedzi klienta w teksty strony; drobne zmiany publikuje sam, większe kieruje do Ciebie. | zatwierdzasz duże zmiany |
 | **Strażnik** | co 10 min / co tydzień | Sprawdza dostępność stron, SSL, domeny (dni do wygaśnięcia) i wagę stron. Push na ntfy. | reagujesz na alarm |
-| **Księgowy** | codziennie | Przypomnienia o płatnościach (e-mail), rachunki PDF, ewidencja, **ostrzeżenie przed limitem działalności nierejestrowanej**. | oznaczasz „zapłacone” |
+| **Księgowy** | codziennie | Przypomnienia o płatnościach (e-mail), rachunki PDF, ewidencja, **pilnowanie kwartalnego limitu działalności nierejestrowanej** (od 2026: 225% min. wynagrodzenia na kwartał). | oznaczasz „zapłacone” |
 
 ### Skąd „przewaga”, a nie „kolejny szablon AI”
 1. **Branżowa struktura, nie kolory.** Fryzjer ma cennik z czasem usług i rezerwację. Mechanik ma „opisz usterkę” i zdjęcia warsztatu. Gastronomia ma menu i godziny kuchni.
@@ -62,7 +62,7 @@ Wszystkie boty działają w Cloudflare jako zadania cykliczne (Cron) albo po kli
 - **Google Maps Platform:** na stałe przechowujemy tylko `place_id`. Pozostałe dane z Places maksymalnie 30 dni, potem bot je kasuje. Demo zawiera tylko nazwę, branżę, dzielnicę i mapę (Maps Embed, darmowe). Nie kopiujemy zdjęć ani opinii. Dane na stronach klientów pochodzą z ich formularza, nie z Google.
 - **Prawo komunikacji elektronicznej:** pierwsza wiadomość to wyłącznie prośba o zgodę. W kodzie nie ma funkcji masowej wysyłki: przycisk otwiera aplikację pocztową lub Messengera z gotowym tekstem, a wysyłasz Ty.
 - **RODO:** minimalny zakres danych, automatyczne usuwanie po 30 dniach, klauzula informacyjna w każdej wiadomości.
-- **Działalność nierejestrowana:** Księgowy sumuje przychód miesiąca i ostrzega przy 80% limitu.
+- **Działalność nierejestrowana:** od 2026 r. limit jest **kwartalny**: 225% minimalnego wynagrodzenia (2026: 10 813,50 zł; 2027: ok. 11 137,50 zł, do potwierdzenia). Liczy się przychód należny. Księgowy ostrzega od 80% i nie wystawi rachunku ponad limit.
 
 ## 4. Koszty (uczciwie)
 

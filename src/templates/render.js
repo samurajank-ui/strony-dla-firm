@@ -78,7 +78,7 @@ export function renderStrona(s, ctx = {}) {
   const godziny = s.godziny ?? (demo ? b.przykladGodzin : null);
   const przykladoweUslugi = demo && !s.uslugi?.length;
   const przykladoweGodziny = demo && !s.godziny;
-  const img = (id) => `${base}/img/${encodeURIComponent(id)}`;
+  const img = (id) => `/img/${encodeURIComponent(id)}`;
   const demoHref = '#demo-info';
 
   const telLink = tel ?? (demo ? demoHref : null);
